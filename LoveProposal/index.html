@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A cinematic, magical love proposal crafted with code and heart." />
+  <title>From Code to Heart ❤️</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Preconnect for perf -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+
+  <!-- ======== PRELOADER ======== -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-heart">💖</div>
+    <div class="preloader-spinner"></div>
+    <p class="preloader-text">Loading our love story...</p>
+  </div>
+
+  <!-- ======== BACKGROUND ======== -->
+  <div class="bg-wrapper">
+    <img src="./images/love.jpg" alt="Romantic background" class="bg-image" id="bg-image" />
+    <div class="aurora"></div>
+  </div>
+  <div class="bg-overlay"></div>
+
+  <!-- ======== FLOATING HEARTS & PARTICLES ======== -->
+  <div class="floating-hearts" id="floating-hearts"></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ======== MUSIC TOGGLE ======== -->
+  <button class="music-toggle" id="music-toggle" aria-label="Toggle music">
+    <div class="music-bars">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+  </button>
+
+  <!-- ======== HERO SECTION ======== -->
+  <section class="hero section" id="hero">
+    <div class="parallax-layer hero-content" data-speed="0.05">
+      <h1 class="hero-headline glitched-text" data-text="From Code to Heart ❤️">From Code to Heart ❤️</h1>
+      <p class="hero-subtext fade-slide-up">Every line of my life leads to you...</p>
+      <button class="cta-btn fade-slide-up hover-glow" id="cta-btn" onclick="smoothScrollTo('timeline-section')">
+        <span class="btn-text">💗 Click to See My Heart</span>
+        <span class="btn-sparkle"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ======== LOVE STORY TIMELINE ======== -->
+  <section class="section" id="timeline-section">
+    <h2 class="section-title reveal glow-title">Our Love Story</h2>
+    <div class="timeline">
+
+      <!-- Timeline Item 1 -->
+      <div class="timeline-item reveal-card">
+        <div class="glass-glare"></div>
+        <span class="timeline-emoji float-anim">✨</span>
+        <h3>The Day We Met</h3>
+        <p>The universe conspired to bring us together. From that very first moment, I knew my world would never be the
+          same. Your smile lit up my entire life like a line of code that finally compiles perfectly.</p>
+      </div>
+
+      <!-- Timeline Item 2 -->
+      <div class="timeline-item reveal-card">
+        <div class="glass-glare"></div>
+        <span class="timeline-emoji float-anim-alt">🌸</span>
+        <h3>Our First Memory</h3>
+        <p>That beautiful day we spent together, laughing, talking, and getting lost in each other's eyes. Time stopped,
+          and everything around us faded into a beautiful blur.</p>
+      </div>
+
+      <!-- Timeline Item 3 -->
+      <div class="timeline-item reveal-card">
+        <div class="glass-glare"></div>
+        <span class="timeline-emoji float-anim">💫</span>
+        <h3>Moments I Cherish</h3>
+        <p>Every second with you is a treasure. From our late-night conversations to our adventurous outings — every
+          memory with you is written in gold across my heart.</p>
+      </div>
+
+      <!-- Timeline Item 4 -->
+      <div class="timeline-item reveal-card">
+        <div class="glass-glare"></div>
+        <span class="timeline-emoji float-anim-alt">💝</span>
+        <h3>Why You Are Special</h3>
+        <p>You are not just someone I love — you are the reason I believe in love. Your kindness, your laughter, your
+          soul… everything about you is extraordinary.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======== PHOTO SECTION ======== -->
+  <section class="section photo-section" id="photo-section">
+    <h2 class="section-title reveal glow-title">Us Together</h2>
+    <div class="photo-card reveal-zoom" id="photo-card">
+      <div class="photo-glare"></div>
+      <img src="./images/img.jpeg" alt="Our photo together" />
+      <div class="photo-caption">You & Me — Forever ❤️</div>
+    </div>
+  </section>
+
+  <!-- ======== PROPOSAL SECTION ======== -->
+  <section class="section proposal-section" id="proposal-section">
+    <h2 class="section-title reveal glow-title">For You...</h2>
+    <div class="typing-container" id="typing-container">
+      <span id="typed-text"></span>
+      <span class="typing-cursor" id="typing-cursor"></span>
+    </div>
+    <div class="proposal-question" id="proposal-question">
+      Will You Be Mine Forever? ❤️
+    </div>
+    <div class="proposal-buttons" id="proposal-buttons">
+      <button class="btn-yes pulse-btn" id="btn-yes" onclick="sayYes()">
+        <span class="btn-text">YES ❤️</span>
+      </button>
+      <button class="btn-no" id="btn-no" onmouseover="dodgeButton(this)" onclick="dodgeButton(this)">
+        <span class="btn-text">NO 😅</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ======== FOOTER ======== -->
+  <footer class="footer">
+    <p>Made with <span class="heartbeat">❤️</span> just for you</p>
+  </footer>
+
+  <!-- ======== CELEBRATION OVERLAY ======== -->
+  <div class="celebration-overlay" id="celebration-overlay">
+    <div class="celebration-content">
+      <div class="celebration-text">She Said Yes! 🎉💖</div>
+      <p class="celebration-message">You just made the developer of your heart the happiest person alive! Every bug in my
+        life is fixed because you chose to be my forever partner. I love you more than all the code in the world! 💕</p>
+    </div>
+  </div>
+
+  <!-- ======== CANVAS LAYERS ======== -->
+  <canvas id="stars-canvas" class="background-canvas"></canvas>
+  <canvas id="fireworks-canvas" class="foreground-canvas"></canvas>
+  <canvas id="confetti-canvas" class="foreground-canvas"></canvas>
+
+  <!-- ======== SCRIPTS ======== -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>
